@@ -117,7 +117,7 @@ export function openThemeGallery({ themes, current, apply, importTheme, removeTh
             </fieldset>
             <fieldset><legend>미리보기 프로필 사진</legend>
                 <div id="portraits"></div>
-                <div class="hint">기본값은 현재 페르소나와 캐릭터입니다. 여기서 바꾼 사진은 미리보기에만 사용됩니다.</div>
+                <div class="hint">여기서 바꾼 사진은 미리보기에만 사용됩니다. 페르소나나 캐릭터를 바꿔도 미리보기는 유지됩니다.</div>
             </fieldset>
             <button id="closeAfter" role="switch">테마 적용 후 닫기<span></span></button>
             <button class="primary" id="done">완료</button>

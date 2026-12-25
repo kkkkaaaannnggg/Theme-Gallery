@@ -1,4 +1,4 @@
-import { characters, this_chid } from '../../../../script.js';
+import { characters } from '../../../../script.js';
 import { linkedScripts } from './theme-scripts.js';
 import { accountStorage } from '../../../util/AccountStorage.js';
 
@@ -7,7 +7,7 @@ export function previewEffect(theme) {
     if (!/atlas/i.test(theme.name) || !theme.custom_css?.includes('.at-star') ||
         !linkedScripts(theme.name).some(s => /atlas/i.test(s.name))) return null;
 
-    const actor = characters[this_chid] || characters.find(c => c?.avatar === 'default_Seraphina.png');
+    const actor = characters.find(c => c?.avatar === 'default_Seraphina.png');
     const file = actor?.avatar;
     const mode = localStorage.getItem('atlas.time') || 'night';
     const hour = new Date().getHours();
@@ -21,7 +21,7 @@ export function previewEffect(theme) {
         position: Number(localStorage.getItem('atlas.pos.' + file) ?? 12) || 0,
         portrait: !accountStorage.getItem('themeGallery.avatar.bot') && file && file !== 'none'
             ? '/characters/' + encodeURIComponent(file) : '',
-        name: actor?.name || 'Luna',
+        name: 'Luna',
     };
 }
 

@@ -1,6 +1,6 @@
 import { embedResources, thumbnailQueue } from './theme-thumbnail.js';
 import { decoratePreview, previewEffect } from './theme-preview-effects.js';
-import { characters, getThumbnailUrl, this_chid, user_avatar } from '../../../../script.js';
+import { characters, getThumbnailUrl } from '../../../../script.js';
 import { accountStorage } from '../../../util/AccountStorage.js';
 import { callGenericPopup, POPUP_RESULT, POPUP_TYPE } from '../../../popup.js';
 
@@ -34,14 +34,11 @@ function configure(doc, t) {
 }
 
 export function previewAvatars() {
-    const character = characters[this_chid]?.avatar;
     const fallback = characters.find(c => c?.avatar === 'default_Seraphina.png')?.avatar;
-    const file = character && character !== 'none' ? character : fallback;
     return {
-        user: accountStorage.getItem('themeGallery.avatar.user') ||
-            (user_avatar ? getThumbnailUrl('persona', user_avatar) : '/img/user-default.png'),
+        user: accountStorage.getItem('themeGallery.avatar.user') || '/img/user-default.png',
         bot: accountStorage.getItem('themeGallery.avatar.bot') ||
-            (file ? getThumbnailUrl('avatar', file) : '/img/ai4.png'),
+            (fallback ? getThumbnailUrl('avatar', fallback) : '/img/ai4.png'),
     };
 }
 
