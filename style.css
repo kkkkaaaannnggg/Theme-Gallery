@@ -1,0 +1,26 @@
+dialog.popup.large_dialogue_popup:has(.theme-gallery-host) {
+    width: min(1180px, 94vw) !important;
+    max-width: 96vw !important;
+    padding: 0 !important;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #e5e4ed !important;
+    border-radius: 20px !important;
+    background: #fcfcfe !important;
+    box-shadow: 0 24px 100px #16102c45 !important;
+}
+
+dialog.popup.large_dialogue_popup:has(.theme-gallery-host[data-mode="dark"]) {
+    background: #171720 !important;
+    border-color: #393946 !important;
+}
+
+.popup:has(.theme-gallery-host) :is(.popup-content, .popup-body) {
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100%;
+}
+
+.popup:has(.theme-gallery-host) :is(.popup-controls, .popup-button-close) {
+    display: none !important;
+}
